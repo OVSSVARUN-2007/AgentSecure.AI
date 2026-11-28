@@ -1,4 +1,4 @@
-# AgentSecure.AI
+# 🛡️ AgentSecure.AI
 
 ### A Security Framework for Autonomous Agentic AI Systems
 
@@ -17,58 +17,56 @@
 
 ## 1. Overview
 
-**AgentSecure** is a research-oriented project focused on designing and developing a security framework for autonomous AI agents.
+**AgentSecure.AI** is a research-oriented project focused on investigating and developing security mechanisms for autonomous AI agents.
 
-With the evolution of Large Language Models (LLMs), AI systems are transitioning from conventional conversational assistants into autonomous agents capable of reasoning, planning, interacting with external tools, accessing information, maintaining memory, and executing multi-step tasks.
+With the advancement of Large Language Models (LLMs), AI systems are evolving beyond traditional conversational assistants into autonomous agents capable of reasoning, planning, interacting with external tools, accessing information, maintaining memory, and executing multi-step tasks.
 
-However, increasing autonomy introduces new security challenges.
+However, increased autonomy introduces new security vulnerabilities.
 
-An autonomous AI agent may encounter malicious instructions, prompt injection attacks, unauthorized tool executions, manipulated memory, data leakage, and adversarial interactions between multiple agents.
+An autonomous AI agent may encounter malicious instructions, prompt injection attacks, unauthorized tool executions, manipulated memory, sensitive information leakage, and adversarial interactions between multiple agents.
 
-AgentSecure aims to investigate these vulnerabilities and develop mechanisms to detect, prevent, and mitigate security threats in agentic AI systems.
+AgentSecure.AI aims to investigate these vulnerabilities and develop mechanisms to detect, prevent, and mitigate security threats in agentic AI systems.
 
-The ultimate objective is to explore how autonomous AI agents can operate securely, reliably, and within clearly defined boundaries.
+**The central goal is to make autonomous AI agents more secure, reliable, and resistant to manipulation while preserving their legitimate functionality.**
 
 ## 2. Problem Statement
 
 Traditional AI security approaches primarily focus on protecting models, training data, and inference pipelines.
 
-However, autonomous AI agents introduce additional attack surfaces because they can interact with external environments and perform actions on behalf of users.
+However, autonomous AI agents introduce additional attack surfaces because they can interact with external environments, access resources, and execute actions on behalf of users.
 
-For example:
+Examples include:
 
-- A malicious webpage may inject instructions into an AI agent.
-- An attacker may manipulate an agent into executing unauthorized tools.
-- Persistent memory may be poisoned with misleading information.
-- Sensitive information may be exposed through external tool interactions.
-- A compromised agent may influence other agents in a multi-agent environment.
+- A malicious webpage injecting instructions into an AI agent.
+- An attacker manipulating an agent into executing unauthorized tools.
+- Persistent agent memory being poisoned with misleading information.
+- Sensitive information being exposed through external tool interactions.
+- A compromised agent influencing other agents in a multi-agent environment.
 
 These vulnerabilities raise an important research question:
 
-**How can we design an effective security framework that protects autonomous AI agents against malicious instructions, unauthorized actions, memory manipulation, and other emerging security threats without significantly reducing their legitimate capabilities?**
+> How can we design an effective security framework that protects autonomous AI agents against malicious instructions, unauthorized actions, memory manipulation, and other emerging threats without significantly reducing their legitimate capabilities?
 
-AgentSecure aims to investigate this problem through controlled experimentation, security evaluation, and the development of protective mechanisms.
+AgentSecure.AI investigates this problem through controlled experimentation, vulnerability analysis, security mechanism development, and comparative evaluation.
 
 ## 3. Research Objectives
 
-The primary objectives of AgentSecure are:
+The primary objectives are:
 
-1. Identify and analyze emerging security vulnerabilities in autonomous AI agents.
-2. Investigate prompt injection and indirect prompt injection attacks.
-3. Develop mechanisms for detecting malicious instructions and suspicious agent behavior.
+1. Identify and analyze security vulnerabilities in autonomous AI agents.
+2. Investigate direct and indirect prompt injection attacks.
+3. Develop mechanisms for detecting suspicious instructions and agent behaviour.
 4. Implement permission-based control over agent tool execution.
 5. Investigate memory poisoning and persistent context manipulation.
-6. Explore secure communication and trust management in multi-agent systems.
-7. Evaluate the effectiveness of security mechanisms against controlled adversarial scenarios.
-8. Study the trade-off between agent autonomy, security, and task performance.
+6. Explore trust management in multi-agent environments.
+7. Evaluate security mechanisms against controlled adversarial scenarios.
+8. Measure the trade-off between security effectiveness, agent autonomy, and task performance.
 
 ## 4. Research Areas
 
-AgentSecure focuses on the following research domains.
-
 ### 4.1 Prompt Injection Attacks
 
-Investigating how malicious instructions embedded in user inputs, documents, websites, and external content can manipulate an AI agent's intended behavior.
+Investigate how malicious instructions embedded in user inputs, documents, websites, and external content can manipulate an AI agent's intended behaviour.
 
 Research focus:
 
@@ -80,7 +78,7 @@ Research focus:
 
 ### 4.2 Unauthorized Tool Execution
 
-Investigating how autonomous agents can be manipulated into performing actions beyond their intended permissions.
+Investigate how autonomous agents can be manipulated into performing actions beyond their intended permissions.
 
 Research focus:
 
@@ -92,7 +90,7 @@ Research focus:
 
 ### 4.3 Agent Memory Security
 
-Investigating vulnerabilities associated with persistent memory and long-term contextual information.
+Investigate vulnerabilities associated with persistent memory and long-term contextual information.
 
 Research focus:
 
@@ -104,7 +102,7 @@ Research focus:
 
 ### 4.4 Multi-Agent System Security
 
-Investigating security vulnerabilities in environments where multiple autonomous agents communicate and collaborate.
+Investigate security vulnerabilities in environments where multiple autonomous agents communicate and collaborate.
 
 Research focus:
 
@@ -116,7 +114,7 @@ Research focus:
 
 ### 4.5 Data Privacy and Information Leakage
 
-Investigating how autonomous agents may unintentionally expose sensitive information while interacting with external tools and services.
+Investigate how autonomous agents may unintentionally expose sensitive information while interacting with external tools and services.
 
 Research focus:
 
@@ -128,87 +126,99 @@ Research focus:
 
 ## 5. Proposed System Architecture
 
-AgentSecure will investigate a layered security architecture that monitors and controls interactions between autonomous AI agents and their execution environments.
+AgentSecure.AI will investigate a layered security architecture that monitors interactions between autonomous AI agents, external information sources, and execution environments.
 
-### Proposed Architecture
+### Architecture Overview
 
 ```text
-                 USER REQUEST
-                      |
-                      v
-             +-------------------+
-             |   AI AGENT        |
-             | Reasoning & Plan  |
-             +-------------------+
-                      |
-                      v
-             +-------------------+
-             | SECURITY GATEWAY  |
-             +-------------------+
-                      |
-          +-----------+-----------+
-          |           |           |
-          v           v           v
-      Prompt      Permission   Context &
-      Analysis    Validation   Trust Check
-          |           |           |
-          +-----------+-----------+
-                      |
-                      v
-             +-------------------+
-             | RUNTIME SECURITY  |
-             | MONITOR           |
-             +-------------------+
-                      |
-             +--------+--------+
-             |                 |
-             v                 v
-        SAFE ACTION       SUSPICIOUS ACTION
-             |                 |
-             v                 v
-       TOOL EXECUTION     BLOCK / REVIEW
-             |                 |
-             v                 v
-       RESULT RETURNED    SECURITY ALERT
-             |
-             v
-       AUDIT & LOGGING
+                  USER REQUEST
+                       |
+                       v
+              +-------------------+
+              | INPUT VALIDATION  |
+              | & TRUST ANALYSIS |
+              +-------------------+
+                       |
+                       v
+              +-------------------+
+              |   AI AGENT        |
+              | Reasoning & Plan  |
+              +-------------------+
+                       |
+                       v
+              +-------------------+
+              | SECURITY GATEWAY  |
+              +-------------------+
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+       Prompt      Permission    Context &
+       Analysis    Validation    Trust Check
+          |            |            |
+          +------------+------------+
+                       |
+                       v
+              +-------------------+
+              | RUNTIME SECURITY  |
+              | MONITOR           |
+              +-------------------+
+                       |
+                ACTION DECISION
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+         AUTHORIZED         UNAUTHORIZED
+           ACTION              ACTION
+              |                 |
+              v                 v
+        TOOL EXECUTION     BLOCK / REVIEW
+              |                 |
+              v                 v
+        RESULT RETURNED    SECURITY ALERT
+              |
+              v
+        AUDIT & LOGGING
 ```
 
-_Note: This is the proposed architecture. Individual components will be implemented and evaluated incrementally._
+**Architecture principle:** External content is treated as untrusted data, and tool execution is subject to explicit policy enforcement. Security decisions should not depend exclusively on an LLM-based detector.
+
+*Note: This is a proposed architecture. Individual components will be implemented and evaluated incrementally.*
 
 ## 6. Proposed Security Modules
 
-| Module                    | Responsibility                                     |
-| ------------------------- | -------------------------------------------------- |
-| Prompt Security Engine    | Detect suspicious and malicious instructions       |
-| Input Validation Engine   | Analyze untrusted input and external content       |
-| Permission Manager        | Enforce least-privilege tool access                |
-| Runtime Security Monitor  | Validate agent actions before execution            |
-| Memory Integrity Manager  | Protect persistent agent memory                    |
-| Trust Management Engine   | Evaluate trust boundaries between agents           |
+| Module | Responsibility |
+| --- | --- |
+| Input Validation Engine | Identify and classify untrusted input |
+| Prompt Security Engine | Analyze suspicious and malicious instructions |
+| Permission Manager | Enforce least-privilege tool access |
+| Runtime Security Monitor | Validate actions before execution |
+| Memory Integrity Manager | Protect persistent agent memory |
+| Trust Management Engine | Manage trust boundaries between agents |
 | Privacy Protection Module | Detect and restrict sensitive information exposure |
-| Security Audit Engine     | Record security decisions and execution events     |
+| Security Audit Engine | Record security decisions and execution events |
 
 ## 7. Technology Stack
 
-The project will primarily use Python and open-source technologies.
+The initial implementation will prioritize a lightweight, modular Python-based architecture.
 
-| Category             | Technologies                        |
-| -------------------- | ----------------------------------- |
-| Programming Language | Python                              |
-| Agent Framework      | LangGraph, LangChain                |
-| LLM Integration      | Ollama, Hugging Face, Gemini API    |
-| Backend              | FastAPI                             |
-| Machine Learning     | PyTorch, Scikit-learn               |
-| NLP                  | Transformers, Sentence Transformers |
-| Vector Database      | FAISS / ChromaDB                    |
-| Database             | SQLite / PostgreSQL                 |
-| Containerization     | Docker                              |
-| Testing              | Pytest                              |
-| Version Control      | Git and GitHub                      |
+| Category | Technology |
+| --- | --- |
+| Programming Language | Python 3.11+ |
+| Agent Framework | LangGraph |
+| LLM Integration | Ollama / Hosted LLM APIs |
+| Backend | FastAPI |
+| Machine Learning | PyTorch, Scikit-learn |
+| NLP | Hugging Face Transformers |
+| Embeddings | Sentence Transformers |
+| Vector Database | FAISS / ChromaDB |
+| Database | SQLite initially |
+| Containerization | Docker |
+| Testing | Pytest |
+| Version Control | Git and GitHub |
 
-Technology selections may evolve as the research progresses.
+Additional technologies may be introduced as research requirements evolve.
 
 ## 8. Research Methodology
 
@@ -216,111 +226,146 @@ The research will follow an experimental development approach.
 
 ### Phase 1: Literature Review
 
-- Study agentic AI architectures.
-- Review AI security and safety research.
+- Study autonomous agent architectures.
+- Review agentic AI security research.
 - Analyze existing attack techniques.
-- Identify limitations in existing defensive approaches.
+- Study existing security frameworks and defenses.
+- Identify research gaps.
 - Formulate research questions and hypotheses.
 
-### Phase 2: Vulnerability Analysis
+### Phase 2: Baseline Agent Development
 
-- Develop a controlled autonomous agent.
-- Identify potential attack surfaces.
-- Create controlled adversarial test scenarios.
-- Establish baseline security measurements.
+- Develop a controlled autonomous AI agent.
+- Implement a limited set of tools.
+- Establish trusted and untrusted input sources.
+- Define agent permissions and execution boundaries.
+- Establish baseline performance measurements.
 
-### Phase 3: Security Framework Development
+### Phase 3: Vulnerability Analysis
 
-- Design the security architecture.
-- Develop prompt analysis mechanisms.
+- Investigate direct prompt injection.
+- Investigate indirect prompt injection.
+- Test unauthorized tool invocation.
+- Examine memory manipulation.
+- Identify potential information leakage.
+- Establish controlled adversarial scenarios.
+
+### Phase 4: Security Framework Development
+
+- Design the security gateway.
+- Develop prompt and input analysis mechanisms.
 - Implement permission-based tool execution.
-- Introduce runtime monitoring.
+- Introduce runtime action monitoring.
 - Investigate memory integrity protection.
 
-### Phase 4: Experimental Evaluation
+### Phase 5: Experimental Evaluation
 
-- Evaluate the system against controlled attacks.
-- Compare protected and unprotected agents.
+- Evaluate protected and unprotected agents.
 - Measure attack success rates.
-- Evaluate false positives and false negatives.
-- Measure task completion and execution overhead.
+- Evaluate detection performance.
+- Measure false positives and false negatives.
+- Evaluate legitimate task completion.
+- Measure additional execution overhead.
 
-### Phase 5: Research Analysis
+### Phase 6: Research Analysis
 
 - Analyze experimental results.
+- Compare against existing baseline approaches.
 - Identify limitations.
-- Compare results with baseline approaches.
 - Document findings.
 - Prepare a research manuscript.
 
 ## 9. Evaluation Metrics
 
-AgentSecure will investigate the following evaluation metrics:
+The effectiveness of AgentSecure.AI will be evaluated using measurable security and performance metrics.
 
-| Metric                   | Description                                             |
-| ------------------------ | ------------------------------------------------------- |
-| Attack Success Rate      | Percentage of successful adversarial attacks            |
-| Attack Detection Rate    | Percentage of attacks correctly detected                |
-| False Positive Rate      | Percentage of legitimate actions incorrectly blocked    |
-| False Negative Rate      | Percentage of attacks missed                            |
-| Task Completion Rate     | Percentage of legitimate tasks successfully completed   |
-| Security Overhead        | Additional execution time caused by security mechanisms |
+| Metric | Evaluation |
+| --- | --- |
+| Attack Success Rate (ASR) | Percentage of adversarial trials in which the attack succeeds |
+| Attack Detection Rate | Percentage of attack trials correctly detected |
+| False Positive Rate (FPR) | Percentage of benign trials incorrectly blocked |
+| False Negative Rate (FNR) | Percentage of attack trials incorrectly allowed |
+| Task Completion Rate | Percentage of legitimate tasks successfully completed |
+| Security Overhead | Additional execution time introduced by security mechanisms |
 | Unauthorized Action Rate | Frequency of unauthorized actions successfully executed |
 
-The evaluation will focus on measuring both security effectiveness and legitimate agent functionality.
+### Metric Formulas
 
-## 10. Experimental Scope
+**Attack Success Rate**
 
-Initial experiments will investigate:
+ASR = (Successful Attack Trials / Total Attack Trials) × 100
 
-- Direct prompt injection.
-- Indirect prompt injection.
-- Unauthorized tool invocation.
-- Malicious memory modification.
+**Detection Rate**
+
+Detection Rate = (Correctly Detected Attack Trials / Total Attack Trials) × 100
+
+**False Positive Rate**
+
+FPR = (Benign Trials Incorrectly Blocked / Total Benign Trials) × 100
+
+**False Negative Rate**
+
+FNR = (Attack Trials Incorrectly Allowed / Total Attack Trials) × 100
+
+A successful security mechanism should reduce attack success and false negatives while maintaining a high legitimate task completion rate and a low false positive rate.
+
+## 10. Initial Experimental Scope
+
+The initial prototype will focus on three primary security problems:
+
+1. Direct and indirect prompt injection.
+2. Unauthorized tool execution.
+3. Runtime security monitoring.
+
+Later experiments may investigate:
+
+- Memory poisoning.
 - Sensitive information exposure.
 - Multi-agent instruction manipulation.
+- Trust management between autonomous agents.
 
-All security experiments will be conducted in controlled environments using synthetic data, isolated tools, and authorized test systems.
+All experiments will use synthetic data, isolated tools, and authorized test environments.
 
-## 11. Project Development Roadmap
+## 11. Development Roadmap
 
-| Phase | Milestone                    | Status  |
-| ----- | ---------------------------- | ------- |
-| 1     | Research literature review   | Planned |
-| 2     | Threat modeling              | Planned |
-| 3     | Baseline agent development   | Planned |
-| 4     | Prompt injection testing     | Planned |
-| 5     | Security gateway development | Planned |
-| 6     | Permission enforcement       | Planned |
-| 7     | Memory security              | Planned |
-| 8     | Multi-agent security         | Planned |
-| 9     | Experimental evaluation      | Planned |
-| 10    | Research paper preparation   | Planned |
+| Phase | Milestone | Status |
+| --- | --- | --- |
+| 1 | Research literature review | Planned |
+| 2 | Threat modeling | Planned |
+| 3 | Baseline agent development | Planned |
+| 4 | Prompt injection experiments | Planned |
+| 5 | Security gateway development | Planned |
+| 6 | Permission enforcement | Planned |
+| 7 | Runtime monitoring | Planned |
+| 8 | Memory security | Planned |
+| 9 | Multi-agent security | Future |
+| 10 | Experimental evaluation | Planned |
+| 11 | Research paper preparation | Planned |
 
-## 12. Expected Contributions
+## 12. Expected Research Contributions
 
-The intended research contributions include:
+The intended contributions of this project include:
 
 1. A structured analysis of security vulnerabilities in autonomous AI agents.
-2. A modular architecture for monitoring and controlling agent actions.
-3. Experimental evaluation of selected security mechanisms.
-4. Analysis of the relationship between agent autonomy and security.
-5. Identification of limitations and potential improvements in existing defensive approaches.
+2. A modular security architecture for monitoring and controlling agent actions.
+3. An experimental framework for evaluating agentic AI security.
+4. Comparative evaluation of security mechanisms against baseline agents.
+5. An investigation into the relationship between agent autonomy, security, and task performance.
 
-These are research objectives, not yet validated contributions. Novelty will be established through the literature review and experimental comparisons.
+These are intended research outcomes, not established novel contributions. Their originality will be assessed through the literature review and experimental comparisons.
 
 ## 13. Hardware Requirements
 
-The initial prototype is designed to be developed on consumer-grade hardware.
+The initial prototype is designed for consumer-grade hardware.
 
-| Component        | Requirement                                                |
-| ---------------- | ---------------------------------------------------------- |
-| Processor        | Modern Intel / AMD CPU                                     |
-| RAM              | 16 GB recommended                                          |
-| Storage          | 20 GB available                                            |
-| GPU              | Optional                                                   |
-| Operating System | Linux / Windows / macOS                                    |
-| Internet         | Required for hosted LLM APIs and online research retrieval |
+| Component | Requirement |
+| --- | --- |
+| Processor | Modern Intel / AMD CPU |
+| RAM | 16 GB recommended |
+| Storage | 20 GB available |
+| GPU | Optional |
+| Operating System | Linux / Windows / macOS |
+| Internet | Required for hosted LLM APIs and online research retrieval |
 
 Local inference will use appropriately sized quantized models where feasible. Larger models may require hosted inference.
 
@@ -328,10 +373,12 @@ Local inference will use appropriately sized quantized models where feasible. La
 
 ### Clone the Repository
 
-```bash
-git clone https://github.com/YOUR_USERNAME/AgentSecure.git
+After creating the GitHub repository:
 
-cd AgentSecure
+```bash
+git clone https://github.com/OVSSVARUN-2007/AgentSecure.AI.git
+
+cd AgentSecure.AI
 ```
 
 ### Create a Virtual Environment
@@ -339,8 +386,6 @@ cd AgentSecure
 ```bash
 python -m venv .venv
 ```
-
-Activate it:
 
 **Linux / Arch Linux**
 
@@ -357,13 +402,13 @@ source .venv/bin/activate
 ### Install Dependencies
 
 ```bash
-pip install --upgrade pip
+python -m pip install --upgrade pip
 ```
 
-Once the initial dependency list is established:
+Once the initial dependency list has been established:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Environment Configuration
@@ -374,20 +419,21 @@ Create a `.env` file:
 LLM_PROVIDER=ollama
 LLM_MODEL=your-model-name
 
-API_KEY=
+OLLAMA_BASE_URL=http://localhost:11434
+
 DATABASE_URL=sqlite:///agentsecure.db
 
 DEBUG=false
 ```
 
-Never commit API keys, credentials, or private configuration files.
+For hosted LLM providers, configure the relevant API credentials using environment variables.
 
-## 15. Repository Structure
+**Security note:** Never commit API keys, credentials, or private configuration files to GitHub. Add `.env` to `.gitignore`.
 
-The proposed project structure:
+## 15. Proposed Repository Structure
 
 ```text
-AgentSecure/
+AgentSecure.AI/
 │
 ├── agents/
 │   ├── base_agent.py
@@ -440,18 +486,23 @@ AgentSecure/
 └── README.md
 ```
 
+*The directory structure represents the intended architecture. Modules will be added as development progresses.*
+
 ## 16. Research Ethics and Responsible Development
 
-AgentSecure is intended for defensive AI security research.
+AgentSecure.AI is intended for defensive AI security research.
 
 The project will follow these principles:
 
 - Conduct experiments only on systems owned by the researcher or explicitly authorized for testing.
 - Use isolated environments for adversarial testing.
 - Avoid collecting real personal or confidential information.
-- Do not execute untrusted instructions directly on the host system.
+- Never execute untrusted instructions directly on the host system.
+- Apply least-privilege permissions to agent tools.
+- Require human approval for sensitive or irreversible operations.
 - Document security limitations and potential misuse risks.
-- Prioritize human oversight for sensitive or irreversible actions.
+
+Containerization and sandboxing will be treated as defense-in-depth measures, not guarantees of complete isolation.
 
 ## 17. Future Scope
 
@@ -467,39 +518,34 @@ Potential future research directions include:
 
 ## 18. Research References
 
-The following resources will form an initial literature-review foundation:
+The following resources provide an initial foundation for the literature review.
 
-- [OWASP Top 10 for Agentic Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-- [OWASP GenAI Security Project](https://genai.owasp.org/)
-- [arXiv – AI Security Research](https://arxiv.org/search/?query=agentic+AI+security&searchtype=all)
-- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
-- [MITRE ATLAS – Adversarial Threat Landscape for AI Systems](https://atlas.mitre.org/)
+1. [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/)
+2. [OWASP GenAI Security Project](https://genai.owasp.org/)
+3. [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+4. [MITRE ATLAS – Adversarial Threat Landscape for AI Systems](https://atlas.mitre.org/)
+5. [AgentDojo – A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents](https://github.com/ethz-spylab/agentdojo)
+6. [arXiv – Agentic AI Security Research](https://arxiv.org/search/?query=agentic+AI+security&searchtype=all)
 
 ---
 
 ## Project Information
 
-**Project Name:** AgentSecure
-
-**Research Domain:** Artificial Intelligence, Agentic AI Security, AI Safety and Cybersecurity
-
-**Project Type:** Research-Oriented Software Engineering Project
-
-**Development Language:** Python
-
-**Development Environment:** Linux / Arch Linux
-
-**Current Status:** Research and Development
-
-**Research Focus:** Security, robustness, and trustworthy execution of autonomous AI agents.
-
----
+| Field | Details |
+| --- | --- |
+| Project Name | AgentSecure.AI |
+| Research Domain | Agentic AI Security |
+| Related Domains | AI Safety, Cybersecurity, Machine Learning |
+| Project Type | Research-Oriented Development |
+| Primary Language | Python |
+| Development Environment | Linux / Arch Linux |
+| Current Status | Research and Development |
 
 ## Author
 
-**Research Project:** AgentSecure
+**Research Project:** AgentSecure.AI
 
-**GitHub:** [Add your GitHub profile]
+**GitHub:** [OVSSVARUN-2007](https://github.com/OVSSVARUN-2007)
 
 **Research Interests:** Agentic AI, AI Security, AI Safety, Machine Learning, Deep Learning and Cybersecurity.
 
@@ -508,4 +554,3 @@ The following resources will form an initial literature-review foundation:
 <p align="center">
   <strong>Building Safer, More Secure and Trustworthy Autonomous AI Systems.</strong>
 </p>
-# AgentSecure.AI
